@@ -1,5 +1,5 @@
 import { Navigate } from "react-router-dom";
-import { useUser } from "../Context/UserContext";
+import { useUser } from "../../Context/UserContext";
 
 function ProtectedRoute({ children, allowedRole }) {
   const { currentUser } = useUser();

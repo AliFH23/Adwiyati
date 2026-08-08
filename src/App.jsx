@@ -1,35 +1,61 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+} from "react-router-dom";
 
-import Home from "./Pages/Home";
-import Login from "./Pages/Login";
-import Register from "./Pages/Register";
-import Dashboard from "./Pages/Dashboard";
-import AddMedicine from "./Pages/AddMedicine";
+// Public Pages
+import Home from "./Pages/public/Home";
+import Login from "./Pages/public/Login";
+import Register from "./Pages/public/Register";
 
-import AdminDashboard from "./Pages/AdminDashboard";
-import Profile from "./Pages/Profile";
-import Contact from "./Pages/Contact";
-import UsersManagement from "./Pages/UsersManagement";
-import MedicinesManagement from "./Pages/MedicinesManagement";
-import MessagesManagement from "./Pages/MessagesManagement";
-import Reports from "./Pages/Reports";
+// User Pages
+import Dashboard from "./Pages/user/Dashboard";
+import AddMedicine from "./Pages/user/AddMedicine";
+import Profile from "./Pages/user/Profile";
+import Contact from "./Pages/user/Contact";
 
-import ProtectedRoute from "./Components/ProtectedRoute";
+// Admin Pages
+import AdminDashboard from "./Pages/admin/AdminDashboard";
+import UsersManagement from "./Pages/admin/UsersManagement";
+import MedicinesManagement from "./Pages/admin/MedicinesManagement";
+import MessagesManagement from "./Pages/admin/MessagesManagement";
+import Reports from "./Pages/admin/Reports";
+
+// Components
+import ProtectedRoute from "./Components/common/ProtectedRoute";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* ========================= */}
         {/* Public Pages */}
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+        {/* ========================= */}
 
+        <Route
+          path="/"
+          element={<Home />}
+        />
+
+        <Route
+          path="/login"
+          element={<Login />}
+        />
+
+        <Route
+          path="/register"
+          element={<Register />}
+        />
+
+        {/* ========================= */}
         {/* User Pages */}
+        {/* ========================= */}
+
         <Route
           path="/dashboard"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute allowedRole="user">
               <Dashboard />
             </ProtectedRoute>
           }
@@ -38,11 +64,24 @@ function App() {
         <Route
           path="/add-medicine"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute allowedRole="user">
               <AddMedicine />
             </ProtectedRoute>
           }
         />
+
+        <Route
+          path="/contact"
+          element={
+            <ProtectedRoute allowedRole="user">
+              <Contact />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* ========================= */}
+        {/* Shared Profile */}
+        {/* ========================= */}
 
         <Route
           path="/profile"
@@ -53,16 +92,10 @@ function App() {
           }
         />
 
-        <Route
-          path="/contact"
-          element={
-            <ProtectedRoute>
-              <Contact />
-            </ProtectedRoute>
-          }
-        />
-
+        {/* ========================= */}
         {/* Admin Pages */}
+        {/* ========================= */}
+
         <Route
           path="/admin-dashboard"
           element={
