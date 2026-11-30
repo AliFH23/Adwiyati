@@ -1,9 +1,14 @@
-#root {
-  width: 100%;
-  min-height: 100vh;
+*{
+  box-sizing: border-box;
 }
 
-.app {
-  width: 100%;
-  min-height: 100vh;
+body{
+  margin: 0;
+  background-color: #f4fbff;
+  font-family: 'Arial', sans-serif;
+}
+
+a{
+  text-decoration: none;
+  color: inherit;
 }

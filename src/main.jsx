@@ -1,10 +1,18 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App.jsx";
+import "./index.css";
+import "./App.css";
+import { ThemeProvider } from "@mui/material/styles";
+import theme from "./Theme/theme.js";
+import { UserProvider } from "./Context/UserContext.jsx";
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <ThemeProvider theme={theme}>
+      <UserProvider>
+        <App />
+      </UserProvider>
+    </ThemeProvider>
+  </React.StrictMode>
+);
